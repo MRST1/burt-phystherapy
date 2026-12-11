@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<launch>
+
+<param name="robot_description" command="$(find xacro)/xacro $(find jt2package)/combined2.urdf"/>
+<param name="robot_description" command="$(find xacro)/xacro $(find MoveIt3)/config/cylinder_base_robot.srdf"/>
+
+<include file="$(find jt2package)/gsgs.launch"/>
+<include file="$(find MoveIt3)/launch/move_group.launch"/>
+
+</launch>

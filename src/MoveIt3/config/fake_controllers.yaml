@@ -1,0 +1,31 @@
+controller_list:
+  - name: fake_Human_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - pelvis
+      - shoulder_prismatic
+      - shoulder_rotational_1
+      - shoulder_rotational_2
+      - shoulder_rotational_3
+      - elbow_joint
+      - wrist_joint
+  - name: fake_Burt_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - j1
+      - j2
+      - j3
+      - cradle_tube_adj
+      - palm_disc
+      - cuff_flex
+  - name: fake_FCuff_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - cuff_flex
+  - name: fake_FWrist_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - wrist_joint
+initial:  # Define initial robot poses per group
+  - group: Human
+    pose: HumanHome

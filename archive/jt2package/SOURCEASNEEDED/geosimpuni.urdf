@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Experimental URDF -->
+<robot name="jointtester2">
+  
+  <!-- BASE LINK (0): THE WHEEL -->
+	<link name="base_link">
+	    
+		<visual>
+			<origin xyz="1 0 0" rpy="1.571 0 0"/>
+			<geometry>
+				<cylinder radius="0.5" length="0.2"/>
+			</geometry>
+			<!--placeholder for material info-->
+		</visual>
+
+		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+		</collision>
+
+		<inertial>
+	    		<mass value="1.0"/>
+	    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    	</inertial>
+	</link>
+	<gazebo reference="base_link">
+		<material>Gazebo/Blue</material>
+	</gazebo>
+   <!-- END OF BASE LINK. NEXT IS OUR WHEEL JOINT. -->
+   
+   
+    
+    <!-- JOINT 1: THE WHEEL JOINT (J1 on website) -->
+    
+    <joint name = "whetstone" type="revolute">
+    
+		<origin xyz = "0 0 0"/>
+		<parent link="base_link"/>
+		<child link="thru_wheel"/>
+		<axis xyz = "0 1 0"/>
+		<limit lower = "-1.01" upper="0.26" effort="10" velocity="0.2"/>
+    
+    </joint>
+    <!-- END OF JOINT 1 -->
+    
+    
+    
+    <!-- LINK 1: CONNECTS CENTER OF WHEEL TO OUTER EDGE WHERE J2 IS -->
+    <link name="thru_wheel">
+    
+	    <visual>
+	    	<origin xyz="0 0 1" rpy= "0 0 0"/>
+	    	<geometry>
+			<cylinder radius="0.5" length="1"/>
+		</geometry>
+	    </visual>
+	    
+	    <collision>
+	    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+	    </collision>
+	    
+	    <inertial>
+	    	<mass value="1.0"/>
+	    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    </inertial>
+   </link>
+   <gazebo reference="thru_wheel">
+		<material>Gazebo/Yellow</material>
+   </gazebo>
+   <!-- END OF LINK 1 -->
+   
+   
+    
+    <!-- JOINT 2: THE SWIVEL ON TOP OF THE WHEEL -->
+    <joint name = "swivel_on_wheel" type="revolute">
+    	<origin xyz = "0 0 0"/>
+    	<parent link="thru_wheel"/>
+    	<child link="swivel_arm"/>
+    	<axis xyz = "0 0 1"/>
+    	<limit lower = "-0.96" upper="0.96" effort="10" velocity="0.2"/>
+    
+    </joint>
+    <!-- END OF JOINT 2 -->
+    
+    
+    
+    <!-- LINK 2: THE FIRST PART OF THE ARM JUTTING OUT FROM THE WHEEL -->
+    <link name="swivel_arm">
+    
+	    <visual>
+	    	<origin xyz="0 0 0" rpy="1.571 0 0"/>
+		<geometry>
+			<box size="1 1 1"/>
+		</geometry>
+	    </visual>
+	    
+	    <collision>
+	    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+	    </collision>
+	    
+	    <inertial>
+	    	<mass value="1.0"/>
+	    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    </inertial>
+    
+   </link>
+   	<gazebo reference="swivel_arm">
+		<material>Gazebo/Turquoise</material>
+	</gazebo>
+    <!-- END OF LINK 2 -->
+    
+</robot>

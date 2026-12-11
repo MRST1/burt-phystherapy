@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Experimental URDF -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="jointtester2">
+  <!-- Define scale and origin variables -->
+  <xacro:property name="scale" value="0.003 0.003 0.003"/>
+  <xacro:property name="xyz_o" value="0 0 0"/>
+  <xacro:property name="rpy_o" value="1.571 0 0"/>
+  
+  <!-- BASE LINK (0): GETTING TO THE WHEEL -->
+	<link name="base_link">
+	    
+		<visual>
+			<origin xyz="${xyz_o}" rpy="${rpy_o}"/>
+			<geometry>
+				<mesh filename="package://jt2package/meshes/shelledbase.STL" scale="${scale}"/>
+			</geometry>
+			<!--placeholder for material info-->
+		</visual>
+
+		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+		</collision>
+
+		<inertial>
+	    		<mass value="1.0"/>
+	    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    	</inertial>
+	</link>
+	<gazebo reference="base_link">
+		<material>Gazebo/Blue</material>
+	</gazebo>
+   <!-- END OF BASE LINK. NEXT IS OUR WHEEL JOINT. -->
+    
+    <!-- JOINT 1: THE WHEEL (J1 on website) -->
+    
+    <joint name = "whetstone" type="revolute">
+    
+		<origin xyz = "0 0 0"/>
+		<parent link="base_link"/>
+		<child link="thru_wheel"/>
+		<axis xyz = "0 0 1"/>
+		<limit lower = "-1.01" upper="0.26" effort="10" velocity="0.2"/>
+    
+    </joint>
+    <!-- END OF JOINT 1 -->
+    
+    <!-- LINK 1: CONNECTS CENTER OF WHEEL TO OUTER EDGE WHERE J2 IS -->
+    <link name="thru_wheel">
+    
+	    <visual>
+	    	<origin xyz="0 0 0" rpy= "1.571 0 0"/>
+	    	<geometry>
+			<mesh filename="package://jt2package/meshes/joint1-1.STL" scale="${scale}"/>
+		</geometry>
+	    </visual>
+	    
+	    <collision>
+	    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+	    </collision>
+	    
+	    <inertial>
+	    	<mass value="1.0"/>
+	    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    </inertial>
+   </link>
+   <gazebo reference="thru_wheel">
+		<material>Gazebo/Yellow</material>
+   </gazebo>
+   <!-- END OF LINK 1 -->
+    
+   <!-- JOINT 2: THE SWIVEL ON TOP OF THE WHEEL -->
+    <joint name = "swivel_on_wheel" type="revolute">
+    	<origin xyz = "0 0 0"/>
+    	<parent link="thru_wheel"/>
+    	<child link="swivel_arm"/>
+    	<axis xyz = "0 0 1"/>
+    	<limit lower = "-0.96" upper="0.96" effort="10" velocity="0.2"/>
+    
+    </joint>
+    <!-- END OF JOINT 2 -->
+    
+    
+    <!-- LINK 2: THE FIRST PART OF THE ARM JUTTING OUT FROM THE WHEEL -->
+    <link name="swivel_arm">
+    
+	    <visual>
+	    	<origin xyz="0 0 0" rpy="1.571 0 0"/>
+		<geometry>
+			<mesh filename="package://jt2package/meshes/joint2-1.STL" scale="${scale}"/>
+		</geometry>
+	    </visual>
+	    
+	    <collision>
+	    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+	    </collision>
+	    
+	    <inertial>
+	    	<mass value="1.0"/>
+	    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    </inertial>
+    
+   </link>
+   	<gazebo reference="swivel_arm">
+		<material>Gazebo/Turquoise</material>
+	</gazebo>
+    <!-- END OF LINK 2 -->
+    
+    <!-- JOINT 3: THE ELBOW JOINT -->
+    <joint name = "elbow" type="revolute">
+    
+	<origin xyz = "0 0 0"/>
+	<parent link="swivel_arm"/>
+	<child link="lower_arm"/>
+	<axis xyz = "0 1 0"/>
+	<limit lower = "0" upper="0" effort="10" velocity="0.2"/>
+	<!-- The limits are causing the spinning issue.-->
+    
+    </joint>
+    <!-- END OF JOINT 3 -->
+    
+    <!-- LINK 3: THIS GOES TO J4, THE LOCKABLE CRADLE TUBE ADJUSTER -->
+    <link name="lower_arm">
+    
+	    <visual>
+		<origin xyz="0 0 0" rpy="1.571 0 0"/>
+		<geometry>
+			<mesh filename="package://jt2package/meshes/joint3right1.STL" scale="${scale}"/>
+		</geometry>
+	    </visual>
+	    
+	    <collision>
+	    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+	    </collision>
+	    
+	    <inertial>
+	    	<mass value="1.0"/>
+	    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	    </inertial>
+    
+   </link>
+      	<gazebo reference="lower_arm">
+		<material>Gazebo/Red</material>
+	</gazebo>
+   <!-- END OF LINK 3 -->
+   
+    <!-- JOINT 4: THE CRADLE SWING -->
+	    <joint name = "cradle_tube_adjustment" type="revolute">
+	    
+	    	<origin xyz = "0 0 0"/>
+	    	<parent link="lower_arm"/>
+	    	<child link="palm_disc_arm"/>
+	    	<axis xyz = "0 0 1"/>
+	    	<limit lower = "-2.269" upper="2.269" effort="10" velocity="0.2"/>
+	    
+	    </joint>
+    <!-- END OF JOINT 4 -->
+    
+    <!-- LINK 4: THIS CONNECTS THE SWING TO THE BALL THING THAT SWIVELS AS USER MOVES ELBOW -->
+	    <link name="palm_disc_arm">
+	    
+		    <visual>
+		    	<origin xyz="0 0 0" rpy="1.571 0 0"/>
+			<geometry>
+				<mesh filename="package://jt2package/meshes/joint3rcuff1.STL" scale="${scale}"/>
+			</geometry>
+		    </visual>
+		    
+		    <collision>
+		    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+		    </collision>
+		    
+		    <inertial>
+		    	<mass value="1.0"/>
+		    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+		    </inertial>
+	    
+	   </link>
+	<gazebo reference="palm_disc_arm">
+		<material>Gazebo/Green</material>
+	</gazebo>
+   <!-- END OF LINK 4 -->
+   
+   <!-- JOINT 5: THE CRYSTAL BALL SWIVEL -->
+	    <joint name = "palm_disc_rotation" type="revolute">
+	    	<origin xyz = "0 0 0"/>
+	    	<parent link="palm_disc_arm"/>
+	    	<child link="arm_pad_connector"/>
+	    	<axis xyz = "0 0 1"/>
+	    	<limit lower = "-3.0107" upper="3.0107" effort="10" velocity="0.2"/>
+	    
+	    </joint>
+    <!-- END OF JOINT 5 -->
+    
+    <!-- LINK 5: CONNECTS THE BALL SWIVEL TO THE LEVER. JUST A SMALL GAP. -->
+	    <link name="arm_pad_connector">
+	    
+		    <visual>
+		    	<origin xyz="0 0 0" rpy="1.571 0 0"/>
+			<geometry>
+				<mesh filename="package://jt2package/meshes/joint3rcuff3.STL" scale="${scale}"/>
+			</geometry>
+		    </visual>
+		    
+		    <collision>
+		    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+		    </collision>
+		    
+		    <inertial>
+		    	<mass value="1.0"/>
+		    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+		    </inertial>
+	    
+	   </link>
+	<gazebo reference="arm_pad_connector">
+		<material>Gazebo/Orange</material>
+	</gazebo>
+   <!-- END OF LINK 5 -->
+   
+   <!-- JOINT 6: THE LEVER THAT DEPRESSES WHEN THE USER LOWERS THEIR ELBOW. -->
+	    <joint name = "cuff_flex" type="revolute">
+	    	<origin xyz = "0 0 0"/>
+	    	<parent link="arm_pad_connector"/>
+	    	<child link="arm_rest"/>
+	    	<axis xyz = "0 0 1"/>
+	    	<limit lower = "0" upper=".1745" effort="10" velocity="0.2"/>
+	    
+	    </joint>
+    <!-- END OF JOINT 6 -->
+    
+    <!-- LINK 6: WE COULD JUST HAVE IT FOR VISUALIZATION PURPOSES AS A MESH. -->
+	    <link name="arm_rest">
+		    <visual>
+		    	<origin xyz="0 0 0" rpy="1.571 0 0"/>
+			<geometry>
+				<mesh filename="package://jt2package/meshes/joint3right3.STL" scale="${scale}"/>
+			</geometry>
+		    </visual>
+		    
+		    <collision>
+		    	<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+				<sphere radius="0.1"/>
+			</geometry>
+		    </collision>
+		    
+		    <inertial>
+		    	<mass value="1.0"/>
+		    	<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+		    </inertial>
+	    
+	   </link>
+	<gazebo reference="arm_rest">
+		<material>Gazebo/RedTransparent</material>
+	</gazebo>
+   <!-- END OF LINK 6 -->
+    
+</robot>

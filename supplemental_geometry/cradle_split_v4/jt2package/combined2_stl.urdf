@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="burt_human_stl_prototype">
+<!-- Link Definitions -->
+<link name="base_link">
+	<visual name="stand_and_pillar"><origin xyz="-0.692190 0.730000 -0.000000" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/stand.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_stand_STL"><color rgba="0.910000 0.910000 0.910000 1.000000"/></material></visual></link>
+  
+<!-- J1 -->
+<joint name="j1" type="revolute">
+	<origin xyz="0.000000 0.000130 0.031390" rpy="0.000000 0.000000 0.000000"/><parent link="housing_link"/><child link="turner1"/><axis xyz="1.000000 0.000000 0.000000"/><limit lower="-1.010000" upper="0.260000" effort="1000" velocity="1.5"/></joint>
+
+  <link name="turner1">
+	<visual name="joint1-1"><origin xyz="-0.692190 0.692270 -0.621390" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/joint1-1.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_joint1_1_STL"><color rgba="0.800000 0.840000 0.870000 1.000000"/></material></visual></link>
+  
+<!-- J2 -->
+<joint name="j2" type="revolute">
+	<origin xyz="0.000000 -0.021586 0.121382" rpy="0.000000 0.000000 0.000000"/><parent link="turner1"/><child link="canadarm"/><axis xyz="0.000000 -0.176570 0.984288"/><limit lower="-0.960000" upper="0.960000" effort="1000" velocity="1.5"/></joint>
+
+<link name="canadarm">
+	<visual name="joint2-1"><origin xyz="-0.692190 0.713856 -0.742772" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/joint2-1.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_joint2_1_STL"><color rgba="0.920000 0.920000 0.910000 1.000000"/></material></visual></link>
+
+<joint name="j3" type="revolute">
+	<origin xyz="-0.072190 0.614856 0.201228" rpy="0.000000 0.000000 0.000000"/><parent link="canadarm"/><child link="secondarm"/><axis xyz="0.000000 0.000000 1.000000"/><limit lower="-2.840000" upper="2.840000" effort="1000" velocity="1.5"/></joint>
+  
+<link name="secondarm">
+	<visual name="joint3right1_fixed"><origin xyz="-0.620000 0.099000 -0.944000" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/joint3right1_fixed.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_joint3right1_STL"><color rgba="0.880000 0.890000 0.900000 1.000000"/></material></visual></link>
+
+<joint name="cradle_tube_adj" type="revolute">
+	<origin xyz="-0.285468068 0.028491071 0.028566104" rpy="0.000000 0.000000 0.000000"/><parent link="secondarm"/><child link="rect_spin"/><axis xyz="0.940716208 0.333866363 0.059885445"/><limit lower="-2.270000" upper="2.270000" effort="1000" velocity="1.5"/></joint>
+
+<link name="rect_spin">
+	<visual name="joint3right1_rotating"><origin xyz="-0.334531932 0.070508929 -0.972566104" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/joint3right1_rotating.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_joint3right1_rotating"><color rgba="0.800000 0.840000 0.880000 1.000000"/></material></visual></link>
+
+<joint name="palm_disc" type="revolute">
+	<origin xyz="-0.163961932 -0.049491071 -0.027566104" rpy="0.000000 0.000000 0.000000"/><parent link="rect_spin"/><child link="box_spin"/><axis xyz="0.000000 0.000000 1.000000"/><limit lower="-3.010000" upper="3.010000" effort="1000" velocity="1.5"/></joint>
+
+<link name="box_spin">
+	<visual name="palm_hub"><origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/><geometry><cylinder radius="0.024" length="0.016"/></geometry><material name="palm_hub_color"><color rgba="0.330000 0.360000 0.400000 1.000000"/></material></visual></link>
+
+<joint name="cuff_flex" type="revolute">
+	<origin xyz="0.000000 -0.040000 0.000000" rpy="0.000000 0.000000 3.141593"/><parent link="box_spin"/><child link="cuff"/><axis xyz="1.000000 0.000000 0.000000"/><limit lower="-0.174000" upper="0.000000" effort="1000" velocity="1.5"/></joint>
+
+<!-- CUPPED FOREARM SUPPORT: visual-only U channel. Its reference frame is cuff_mate. -->
+<link name="cuff">
+  <visual name="joint3rcuff1"><origin xyz="0.170570 -0.160000 -0.945000" rpy="1.570796 0.000000 3.141593"/><geometry><mesh filename="package://jt2package/meshes_stl/joint3rcuff1.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_joint3rcuff1_STL"><color rgba="0.210000 0.230000 0.260000 1.000000"/></material></visual></link>
+
+
+
+
+<!-- HUMAN ARM -->
+
+<!-- Pelvis turning -->
+
+<joint name="pelvis" type="revolute">
+    <origin xyz="-1.2 -0.1 0.7" rpy="0 0 0"/> 
+    <parent link="base_link"/>
+    <child link="torso"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.79" upper="0.79" effort="100" velocity="0.2"/>
+  </joint>
+
+<!-- Torso -->
+<link name="torso">
+    <visual><geometry><box size="0.44 0.28 0.58"/></geometry><material name="human_shirt"><color rgba="0.35 0.55 0.73 1"/></material></visual><visual><origin xyz="0 0 0.335" rpy="0 0 0"/><geometry><cylinder radius="0.055" length="0.10"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="0 0 0.455" rpy="0 0 0"/><geometry><sphere radius="0.115"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- SHOULDER PRISMATIC JOINT -->
+  <joint name="shoulder_prismatic" type="prismatic">
+    <origin xyz="0.24 0 0.19" rpy="0 0 0"/> 
+    <parent link="torso"/>
+    <child link="shoulder_link_1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.05" upper="0.05" effort="100" velocity="0.2"/>
+  </joint>
+
+  <link name="shoulder_link_1">
+    <visual><geometry><sphere radius="0.070"/></geometry><material name="human_joint"><color rgba="0.28 0.40 0.56 1"/></material></visual><collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- SHOULDER ROTATIONAL JOINT 1 -->
+  <joint name="shoulder_rotational_1" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_1"/>
+    <child link="shoulder_link_2"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="3.14" effort="100" velocity="1"/>
+  </joint>
+
+  <link name="shoulder_link_2">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- SHOULDER ROTATIONAL JOINT 2 -->
+  <joint name="shoulder_rotational_2" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_2"/>
+    <child link="shoulder_link_3"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3" upper="0.01" effort="100" velocity="1"/>
+  </joint>
+  
+  <link name="shoulder_link_3">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  
+  <!-- SHOULDER ROTATIONAL JOINT 2 -->
+  <joint name="shoulder_rotational_3" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_3"/>
+    <child link="upper_arm"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.63" upper="1.16" effort="100" velocity="1"/>
+  </joint>
+
+  <!-- UPPER ARM -->
+  <link name="upper_arm">
+    <visual><origin xyz="0 0 -0.15" rpy="0 0 0"/><geometry><cylinder radius="0.052" length="0.30"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ELBOW JOINT -->
+  <joint name="elbow_joint" type="revolute">
+    <origin xyz="0 0 -0.30" rpy="0 0 0"/>
+    <parent link="upper_arm"/>
+    <child link="forearm"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="2.8" effort="100" velocity="1"/>
+  </joint>
+
+  <!-- FOREARM -->
+  <link name="forearm">
+    <visual><geometry><sphere radius="0.055"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="0 0 -0.125" rpy="0 0 0"/><geometry><cylinder radius="0.042" length="0.25"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- WRIST JOINT -->
+  <joint name="wrist_joint" type="revolute">
+    <origin xyz="0 0 -0.25" rpy="0 0 0"/>
+    <parent link="forearm"/>
+    <child link="wrist"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.1" upper="0.1" effort="50" velocity="1"/>
+  </joint>
+
+  <!-- WRIST LINK -->
+  <link name="wrist">
+    <visual><geometry><sphere radius="0.036"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="0 0 -0.062" rpy="0 0 0"/><geometry><box size="0.082 0.038 0.105"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="-0.028 0 -0.14150000000000001" rpy="0 0 0"/><geometry><cylinder radius="0.007" length="0.055"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="-0.009 0 -0.14850000000000002" rpy="0 0 0"/><geometry><cylinder radius="0.007" length="0.069"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="0.01 0 -0.14650000000000002" rpy="0 0 0"/><geometry><cylinder radius="0.007" length="0.065"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="0.029 0 -0.138" rpy="0 0 0"/><geometry><cylinder radius="0.007" length="0.048"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><visual><origin xyz="0.053 0 -0.071" rpy="0 0.5 0"/><geometry><cylinder radius="0.011" length="0.055"/></geometry><material name="human_skin"><color rgba="0.89 0.69 0.55 1"/></material></visual><collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+<!-- Virtual attachment reference frame: cuff_mate (no physical constraint) -->
+<joint name="cuff_mate_joint" type="fixed">
+  <parent link="cuff"/>
+  <child link="cuff_mate"/>
+  <origin xyz="0.000000 -0.021000 0.039000" rpy="-1.570796 0 0"/>
+</joint>
+<link name="cuff_mate"/>
+<!-- Virtual attachment reference frame: forearm_mate (no physical constraint) -->
+<joint name="forearm_mate_joint" type="fixed">
+  <parent link="forearm"/>
+  <child link="forearm_mate"/>
+  <origin xyz="0 0 -0.125" rpy="3.1415926536 0 0"/>
+</joint>
+<link name="forearm_mate"/>
+<link name="wheel_1_link"><visual name="wheel_1"><origin xyz="-0.577190 0.326650 -0.069190" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/wheel_1.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_wheel_1_STL"><color rgba="0.180000 0.190000 0.210000 1.000000"/></material></visual></link><joint name="wheel_1_mount" type="fixed"><origin xyz="-0.115000 0.403350 0.069190" rpy="0.000000 0.000000 0.000000"/><parent link="base_link"/><child link="wheel_1_link"/></joint><link name="wheel_2_link"><visual name="wheel_2"><origin xyz="-0.342190 1.046650 -0.069190" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/wheel_2.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_wheel_2_STL"><color rgba="0.180000 0.190000 0.210000 1.000000"/></material></visual></link><joint name="wheel_2_mount" type="fixed"><origin xyz="-0.350000 -0.316650 0.069190" rpy="0.000000 0.000000 0.000000"/><parent link="base_link"/><child link="wheel_2_link"/></joint><link name="wheel_3_link"><visual name="wheel_3"><origin xyz="-0.807190 0.326650 -0.069190" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/wheel_3.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_wheel_3_STL"><color rgba="0.180000 0.190000 0.210000 1.000000"/></material></visual></link><joint name="wheel_3_mount" type="fixed"><origin xyz="0.115000 0.403350 0.069190" rpy="0.000000 0.000000 0.000000"/><parent link="base_link"/><child link="wheel_3_link"/></joint><link name="wheel_4_link"><visual name="wheel_4"><origin xyz="-1.042190 1.046650 -0.069190" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/wheel_4.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_wheel_4_STL"><color rgba="0.180000 0.190000 0.210000 1.000000"/></material></visual></link><joint name="wheel_4_mount" type="fixed"><origin xyz="0.350000 -0.316650 0.069190" rpy="0.000000 0.000000 0.000000"/><parent link="base_link"/><child link="wheel_4_link"/></joint><link name="housing_link"><visual name="shelledbase"><origin xyz="-0.692190 0.692400 -0.590000" rpy="1.570796 0.000000 0.000000"/><geometry><mesh filename="package://jt2package/meshes_stl/shelledbase.STL" scale="0.001 0.001 0.001"/></geometry><material name="meshcolor_shelledbase_STL"><color rgba="0.930000 0.930000 0.930000 1.000000"/></material></visual></link><joint name="housing_mount" type="fixed"><origin xyz="0.000000 0.037600 0.590000" rpy="0.000000 0.000000 0.000000"/><parent link="base_link"/><child link="housing_link"/></joint></robot>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="cylinder_base_robot">
+<!-- Link Definitions -->
+<link name="base_link">
+	<visual>
+		<geometry>
+			<cylinder radius="0.5" length="1.0"/>
+		</geometry>
+		<origin xyz="0 0 0" rpy="0 1.5708 0"/> 
+		<material name="blue">
+		<color rgba="0 0 1 1"/>
+		</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+	
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+</link>
+  
+<!-- J1 -->
+<joint name="j1" type="revolute">
+	<parent link="base_link"/>
+	<child link="turner1"/>
+	<origin xyz="0 0 0" rpy="0 0 0"/> 
+	<axis xyz="1 0 0"/> 
+	<limit lower="-1.01" upper="0.26" effort="1000" velocity="1.5"/>
+</joint>
+
+  <link name="turner1">
+	<visual>
+		<geometry>
+			<box size="0.2 0.2 1.1"/> 
+		</geometry>
+		<material name="red">
+		<color rgba="1 0 0 1"/>
+		</material>
+	</visual>
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+  
+<!-- J2 -->
+<joint name="j2" type="revolute">
+	<parent link="turner1"/>
+	<child link="canadarm"/>
+	<origin xyz="0 0 0.55" rpy="0 0 0"/> 
+	<axis xyz="0 0 1"/> 
+	<limit lower="-0.96" upper="0.96" effort="1000" velocity="1.5"/>
+  </joint>
+
+<link name="canadarm">
+	<visual>
+		<geometry>
+			<box size="0.2 1.8 0.2"/> 
+		</geometry>
+		<material name="red">
+		<color rgba="1 0 0 1"/>
+		</material>
+	</visual>
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+	
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+</link>
+
+<joint name="j3" type="revolute">
+	<parent link="canadarm"/>
+	<child link="secondarm"/>
+	<origin xyz="0 0.9 0.1" rpy="0 0 0"/> 
+	<axis xyz="0 0 1"/> 
+	<limit lower="-2.84" upper="2.84" effort="1000" velocity="1.5"/>
+</joint>
+  
+<link name="secondarm">
+	<visual>
+	<geometry>
+		<box size="0.2 1.8 0.2"/> 
+	</geometry>
+	<material name="red">
+	<color rgba="1 0 0 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+<joint name="cradle_tube_adj" type="revolute">
+	<parent link="secondarm"/>
+	<child link="rect_spin"/>
+	<origin xyz="0 0.9 0.1" rpy="0 0 0"/> 
+	<axis xyz="0 1 0"/> 
+	<limit lower="-2.27" upper="2.27" effort="1000" velocity="1.5"/>
+</joint>
+
+<link name="rect_spin">
+	<visual>
+	<geometry>
+		<box size="1 0.2 0.2"/> 
+	</geometry>
+	<material name="green">
+	<color rgba="0 1 0 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+<joint name="palm_disc" type="revolute">
+	<parent link="rect_spin"/>
+	<child link="box_spin"/>
+	<origin xyz="0 0.2 0.05" rpy="0 0 0"/> 
+	<axis xyz="0 0 1"/> 
+	<limit lower="-3.01" upper="3.01" effort="1000" velocity="1.5"/>
+</joint>
+
+<link name="box_spin">
+	<visual>
+	<geometry>
+		<box size="0.4 0.4 0.1"/> 
+	</geometry>
+	<material name="blue">
+	<color rgba="0 0 1 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+<joint name="cuff_flex" type="revolute">
+	<parent link="box_spin"/>
+	<child link="cuff"/>
+	<origin xyz="0.05 0.2 0.05" rpy="0 0 0"/> 
+	<axis xyz="1 0 0"/> 
+	<limit lower="-0.174" upper="0" effort="1000" velocity="1.5"/>
+</joint>
+
+<link name="cuff">
+	<visual>
+	<geometry>
+		<box size="0.1 0.3 0.1"/> 
+	</geometry>
+	<material name="red">
+	<color rgba="1 0 0 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+</robot>

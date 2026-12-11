@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- MoveIt fake-controller demo; Gazebo is not launched here. -->
+  <include file="$(find MoveIt3)/launch/demo.launch"/>
+</launch>

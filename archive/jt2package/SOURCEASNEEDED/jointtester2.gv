@@ -1,0 +1,23 @@
+digraph G {
+node [shape=box];
+"base_link" [label="base_link"];
+"thru_wheel" [label="thru_wheel"];
+"swivel_arm" [label="swivel_arm"];
+"lower_arm" [label="lower_arm"];
+"palm_disc_arm" [label="palm_disc_arm"];
+"arm_pad_connector" [label="arm_pad_connector"];
+"arm_rest" [label="arm_rest"];
+node [shape=ellipse, color=blue, fontcolor=blue];
+"base_link" -> "whetstone" [label="xyz: 0 0 1 \nrpy: 0 -0 0"]
+"whetstone" -> "thru_wheel"
+"thru_wheel" -> "swivel_on_wheel" [label="xyz: 0 0 1.156 \nrpy: 0 -0 0"]
+"swivel_on_wheel" -> "swivel_arm"
+"swivel_arm" -> "elbow" [label="xyz: 0 0 1 \nrpy: 0 -0 0"]
+"elbow" -> "lower_arm"
+"lower_arm" -> "cradle_tube_adjustment" [label="xyz: 0 0 1 \nrpy: 0 -0 0"]
+"cradle_tube_adjustment" -> "palm_disc_arm"
+"palm_disc_arm" -> "palm_disc_rotation" [label="xyz: 0 0 1 \nrpy: 0 -0 0"]
+"palm_disc_rotation" -> "arm_pad_connector"
+"arm_pad_connector" -> "cuff_flex" [label="xyz: 0 0 1 \nrpy: 0 -0 0"]
+"cuff_flex" -> "arm_rest"
+}

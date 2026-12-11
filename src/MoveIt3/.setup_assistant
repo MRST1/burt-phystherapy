@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: jt2package
+    relative_path: combined2.urdf
+    xacro_args: ""
+  SRDF:
+    relative_path: config/cylinder_base_robot.srdf
+  CONFIG:
+    author_name: Mateen
+    author_email: mrsharif.t1@gmail.com
+    generated_timestamp: 1715716151

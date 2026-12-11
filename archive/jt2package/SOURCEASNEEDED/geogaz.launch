@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<launch>
+<!-- BOOT UP EMPTY WORLD -->
+	<include file="$(find gazebo_ros)/launch/empty_world.launch">
+<!-- THIS IS THE WORLD WITH OUR ACTOR -->
+    		<arg name="world_name" value="/home/mateen/catkin_ws/sit.world"/>
+<!-- NOT MESSING W DEFAULTS YET -->
+    		
+    	</include>
+
+	<!-- FIND URDF AND GIVE IT NAME -->
+		<param name="robot_description" textfile="src/jt2package/geosimpuni.urdf"/>
+
+	<!-- TAKE THE ROBOT AND LOAD IT IN -->
+		<node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen" args="-param robot_description -urdf -x 0.1 -y 0.1 -z -1 -model jt2" />
+
+	<!--- LAUNCH RVIZ??? -->
+	<node name="rviz" pkg="rviz" type="rviz" required="true" args="-d $(find jt2package)/roboview3.rviz"/>
+
+	<!-- JOINT STATE PUBLISHER -->
+		<node name ="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+		
+		<node name ="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+		
+		<node name ="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"/>
+
+</launch>

@@ -1,0 +1,225 @@
+<?xml version="1.0"?>
+<robot name="jointtester2">
+
+  <!-- BASE TORSO LINK -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.5" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.5 0.3 0.6"/>
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+
+  <!-- BIRD FLAP JOINT -->
+  <joint name="shoulder_prismatic" type="prismatic">
+    <origin xyz="0.25 0 0.6" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="shoulder_link_1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.2" upper="0.2" effort="100" velocity="0.2"/>
+  </joint>
+
+  <link name="shoulder_link_1">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/> 
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+
+  <!-- SWING/UPPERCUT JOINT -->
+  <joint name="shoulder_rotational_1" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_1"/>
+    <child link="shoulder_link_2"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1"/>
+  </joint>
+
+  <link name="shoulder_link_2">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+  </link>
+
+  <!-- PUNCHING SHOULDER JOINT -->
+  <joint name="shoulder_rotational_2" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_2"/>
+    <child link="upper_arm"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="1"/>
+  </joint>
+
+  <!-- UPPER ARM -->
+  <link name="upper_arm">
+    <visual>
+      <geometry>
+        <cylinder length="0.4" radius="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+
+  <!-- FIRST ELBOW JOINT -->
+  <joint name="elbow_joint" type="revolute">
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+    <parent link="upper_arm"/>
+    <child link="elbow_interim"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.57" effort="100" velocity="1"/>
+  </joint>
+  
+  <!-- INFINITESIMAL -->
+   <link name="elbow_interim">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/> 
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+  
+  <!-- 2ND ROT ELBOW JOINT -->
+  <joint name="elbow_joint_2" type="revolute">
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+    <parent link="elbow_interim"/>
+    <child link="forearm_link_1"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.57" effort="100" velocity="1"/>
+  </joint>
+
+  <link name="forearm_link_1">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+
+  <!-- CROSSING OF THE BONES IN FOREARM -->
+  <joint name="forearm_rotational" type="revolute">
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+    <parent link="forearm_link_1"/>
+    <child link="forearm"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1"/>
+  </joint>
+
+  <!-- FOREARM -->
+  <link name="forearm">
+    <visual>
+      <geometry>
+        <cylinder length="0.3" radius="0.04"/>
+      </geometry>
+    </visual>
+    <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+
+   <!-- ROT WRIST JOINT -->
+    <joint name="wrist_joint" type="revolute">
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <parent link="forearm"/>
+      <child link="wrist"/>
+      <axis xyz="0 0 1"/> 
+      <limit lower="-0.78" upper="0.78" effort="50" velocity="1"/>
+    </joint>
+
+    <!-- HAND/WRIST LINK -->
+    <link name="wrist">
+      <visual>
+        <geometry>
+          <box size="0.05 0.05 0.05"/> 
+        </geometry>
+      </visual>
+      <collision>
+	<origin xyz="0 0 0" rpy="0 0 0"/>
+	<geometry>
+		<sphere radius="0.1"/>
+	</geometry>
+	</collision>
+
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+    </link>
+
+</robot>

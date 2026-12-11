@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<launch>
+<!-- BOOT UP EMPTY WORLD -->
+	<include file="$(find gazebo_ros)/launch/empty_world.launch">
+<!-- THIS IS THE WORLD WITH OUR ACTOR -->
+    		<arg name="world_name" value="$(find jt2package)/world/sit.world"/>
+<!-- NOT MESSING W DEFAULTS YET -->
+    		
+    	</include>
+
+	<!-- FIND URDF AND GIVE IT NAME -->
+		<param name="robot_description" textfile="$(find jt2package)/jtefgazeboc.urdf"/>
+
+	<!-- TAKE THE ROBOT AND LOAD IT IN -->
+		<node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen" args="-param robot_description -urdf -model jt2" />
+		
+	<!-- -x 0.1 -y 0.1 -z -1 -->
+
+	<!--- LAUNCH RVIZ??? -->
+	<node name="rviz" pkg="rviz" type="rviz" required="true" args="-d $(find jt2package)/rviz/roboview3.rviz"/>
+
+	<!-- JOINT STATE PUBLISHER -->
+		<node name ="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+		
+		<node name ="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+
+</launch>

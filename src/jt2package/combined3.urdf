@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="cylinder_base_robot">
+<!-- Link Definitions -->
+<link name="base_link">
+	<visual>
+		<geometry>
+			<cylinder radius="0.5" length="1.0"/>
+		</geometry>
+		<origin xyz="0 0 0" rpy="0 1.5708 0"/> 
+		<material name="blue">
+		<color rgba="0 0 1 1"/>
+		</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 -2" rpy="0 0 0"/>
+		<geometry>
+			<box size="3 3 0.1"/>
+		</geometry>
+	</collision>
+	
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+</link>
+  
+<!-- J1 -->
+<joint name="j1" type="revolute">
+	<parent link="base_link"/>
+	<child link="turner1"/>
+	<origin xyz="0 0 0" rpy="0 0 0"/> 
+	<axis xyz="1 0 0"/> 
+	<limit lower="-1.01" upper="0.26" effort="1000" velocity="1.5"/>
+</joint>
+
+  <link name="turner1">
+	<visual>
+		<geometry>
+			<box size="0.2 0.2 1.1"/> 
+		</geometry>
+		<material name="red">
+		<color rgba="1 0 0 1"/>
+		</material>
+	</visual>
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+  </link>
+  
+<!-- J2 -->
+<joint name="j2" type="revolute">
+	<parent link="turner1"/>
+	<child link="canadarm"/>
+	<origin xyz="0 0 0.55" rpy="0 0 0"/> 
+	<axis xyz="0 0 1"/> 
+	<limit lower="-0.96" upper="0.96" effort="1000" velocity="1.5"/>
+  </joint>
+
+<link name="canadarm">
+	<visual>
+		<geometry>
+			<box size="0.2 0.9 0.2"/> 
+		</geometry>
+		<material name="red">
+		<color rgba="1 0 0 1"/>
+		</material>
+	</visual>
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+	
+	<inertial>
+    		<mass value="1.0"/>
+    		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    	</inertial>
+</link>
+
+<joint name="j3" type="revolute">
+	<parent link="canadarm"/>
+	<child link="secondarm"/>
+	<origin xyz="0 0.45 0.1" rpy="0 0 0"/> 
+	<axis xyz="0 0 1"/> 
+	<limit lower="-2.84" upper="2.84" effort="1000" velocity="1.5"/>
+</joint>
+  
+<link name="secondarm">
+	<visual>
+	<geometry>
+		<box size="0.2 0.9 0.2"/> 
+	</geometry>
+	<material name="red">
+	<color rgba="1 0 0 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+<joint name="cradle_tube_adj" type="revolute">
+	<parent link="secondarm"/>
+	<child link="rect_spin"/>
+	<origin xyz="0 0.45 0.1" rpy="0 0 0"/> 
+	<axis xyz="0 1 0"/> 
+	<limit lower="-2.27" upper="2.27" effort="1000" velocity="1.5"/>
+</joint>
+
+<link name="rect_spin">
+	<visual>
+	<geometry>
+		<box size="1 0.2 0.2"/> 
+	</geometry>
+	<material name="green">
+	<color rgba="0 1 0 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+<joint name="palm_disc" type="revolute">
+	<parent link="rect_spin"/>
+	<child link="box_spin"/>
+	<origin xyz="0 0.2 0.05" rpy="0 0 0"/> 
+	<axis xyz="0 0 1"/> 
+	<limit lower="-3.01" upper="3.01" effort="1000" velocity="1.5"/>
+</joint>
+
+<link name="box_spin">
+	<visual>
+	<geometry>
+		<box size="0.4 0.4 0.1"/> 
+	</geometry>
+	<material name="blue">
+	<color rgba="0 0 1 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+<joint name="cuff_flex" type="revolute">
+	<parent link="box_spin"/>
+	<child link="cuff"/>
+	<origin xyz="0.00 0.2 0.00" rpy="0 0 0"/> 
+	<axis xyz="1 0 0"/> 
+	<limit lower="-0.174" upper="0" effort="1000" velocity="1.5"/>
+</joint>
+
+<link name="cuff">
+	<visual>
+	<geometry>
+		<box size="0.1 0.3 0.1"/> 
+	</geometry>
+	<material name="red">
+	<color rgba="1 0 0 1"/>
+	</material>
+	</visual>
+	
+	<collision>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<geometry>
+			<sphere radius="0.0"/>
+		</geometry>
+	</collision>
+
+	<inertial>
+		<mass value="1.0"/>
+		<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+	</inertial>
+</link>
+
+
+
+
+<!-- HUMAN ARM -->
+
+<!-- Pelvis turning -->
+
+<joint name="pelvis" type="revolute">
+    <origin xyz="-1.2 -0.1 0.7" rpy="0 0 0"/> 
+    <parent link="base_link"/>
+    <child link="torso"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.79" upper="0.79" effort="100" velocity="0.2"/>
+  </joint>
+
+<!-- Torso -->
+<link name="torso">
+    <visual>
+      <geometry>
+        <box size="0.5 0.3 0.6"/> 
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- SHOULDER PRISMATIC JOINT -->
+  <joint name="shoulder_prismatic" type="prismatic">
+    <origin xyz="0.25 0 0.1" rpy="0 0 0"/> 
+    <parent link="torso"/>
+    <child link="shoulder_link_1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.05" upper="0.05" effort="100" velocity="0.2"/>
+  </joint>
+
+  <link name="shoulder_link_1">
+    <visual>
+      <geometry>
+        <box size="0.1 0.1 0.1"/> 
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- SHOULDER ROTATIONAL JOINT 1 -->
+  <joint name="shoulder_rotational_1" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_1"/>
+    <child link="shoulder_link_2"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="3.14" effort="100" velocity="1"/>
+  </joint>
+
+  <link name="shoulder_link_2">
+    <visual>
+      <geometry>
+        <box size="0.1 0.1 0.1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- SHOULDER ROTATIONAL JOINT 2 -->
+  <joint name="shoulder_rotational_2" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_2"/>
+    <child link="shoulder_link_3"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3" upper="0.01" effort="100" velocity="1"/>
+  </joint>
+  
+  <link name="shoulder_link_3">
+    <visual>
+      <geometry>
+        <box size="0.1 0.1 0.1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  
+  <!-- SHOULDER ROTATIONAL JOINT 2 -->
+  <joint name="shoulder_rotational_3" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="shoulder_link_3"/>
+    <child link="upper_arm"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.63" upper="1.16" effort="100" velocity="1"/>
+  </joint>
+
+  <!-- UPPER ARM -->
+  <link name="upper_arm">
+    <visual>
+      <geometry>
+        <cylinder length="0.4" radius="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- ELBOW JOINT -->
+  <joint name="elbow_joint" type="revolute">
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+    <parent link="upper_arm"/>
+    <child link="forearm"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="2.8" effort="100" velocity="1"/>
+  </joint>
+
+  <!-- FOREARM -->
+  <link name="forearm">
+    <visual>
+      <geometry>
+        <cylinder length="0.3" radius="0.04"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+  <!-- WRIST JOINT -->
+  <joint name="wrist_joint" type="revolute">
+    <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+    <parent link="forearm"/>
+    <child link="wrist"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.1" upper="0.1" effort="50" velocity="1"/>
+  </joint>
+
+  <!-- WRIST LINK -->
+  <link name="wrist">
+    <visual>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+
+</robot>

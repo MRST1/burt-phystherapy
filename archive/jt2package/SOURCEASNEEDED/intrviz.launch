@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<launch>
+
+	<!-- TAKE THE ROBOT AND LOAD IT IN -->
+		<node name="rviz" pkg="rviz" type="rviz" args="-d $(find jt2package)/roboview3.rviz" required="true">
+		
+	<!-- BECAUSE WE SAID TO USE SIM TIME IN GAZEBO -->
+			<param name="/use_sim_time" value="true"/>
+		</node>
+		
+	<!-- JOINT STATE PUBLISHER -->
+		<node name ="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+		
+		<node name ="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+</launch>

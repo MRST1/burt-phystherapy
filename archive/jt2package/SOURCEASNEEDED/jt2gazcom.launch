@@ -1,0 +1,11 @@
+<launch>
+  <!-- BOOT UP EMPTY WORLD. NOTE: THIS FILE IS DEPRECATED. -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+  <!-- THIS IS THE WORLD WITH OUR ACTOR -->
+    <arg name="world_name" value="/home/mateen/catkin_ws/sit.world"/>
+    <!-- more default parameters can be changed here -->
+  </include>
+  <!-- Spawn a robot into Gazebo -->
+  <param name="jt2" textfile="$(find jt2package)/jtgazt.urdf"/>
+<node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen" args="-param jt2 -urdf -x 0 -y 0 -z 0 -model jt2" />
+</launch>

@@ -1,0 +1,10 @@
+.DS_Store
+__MACOSX/
+*.pyc
+__pycache__/
+build/
+devel/
+install/
+log/
+logs/
+*.bag
